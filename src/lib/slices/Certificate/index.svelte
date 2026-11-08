@@ -1,58 +1,64 @@
 <script lang="ts">
-	import Bounded from '$lib/components/Bounded.svelte';
 	import type { Content } from '@prismicio/client';
 	import { PrismicImage, PrismicRichText, PrismicText } from '@prismicio/svelte';
-	import clsx from 'clsx';
 
 	export let slice: Content.CertificateSlice;
 </script>
 
-<Bounded data-slice-type={slice.slice_type} data-slice-variation={slice.variation}>
-	<h2 class="max-w-2xl text-balance text-center text-5xl font-medium md:text-7xl">
-		<PrismicRichText field={slice.primary.heading} />
-	</h2>
-	<div class="mx-auto mt-6 max-w-md text-balance text-center text-gray-300">
-		<PrismicRichText field={slice.primary.body} />
-	</div>
-
-	<dev class="mt-20 grid gap-16">
-		{#each slice.primary.cert as item, index}
-			<!-- Render content for item 
-			
-			-->
-			<div
-				class="group relative grid gap-4 opacity-85 transition-opacity duration-300 hover:cursor-pointer hover:opacity-100 md:grid-cols-2"
-			>
-				<div class="col-span-1 m-auto flex flex-col justify-center gap-4">
-					<h3 class="text-4xl">
-						<PrismicText field={item.subheading} />
-					</h3>
-					<div class="max-w-md">
-						<PrismicRichText field={item.description} />
-					</div>
-				</div>
-				<!--  -->
-				<div class={clsx('relative col-span-1 m-auto', index % 2 && 'md:-order-1')}>
-					<!-- <div> -->
-					<div class="image-glow -bottom-8 -left-4 bg-orange-500"></div>
-					<div class="image-glow -left-4 -top-4 bg-violet-500"></div>
-
-					<!-- sizes="(max-width: 768px) 100vw, 50vw" -->
-					<a data-fancybox="gallery" href={item.image.url} data-caption={item.image.alt || 'Image'}>
-						<PrismicImage
-							field={item.image}
-							class="z-20 max-w-72 scale-[.98] rounded-xl transition-transform duration-300 group-hover:scale-100"
-						/>
-					</a>
-					<!-- </div> -->
-				</div>
+<section
+	id="certificates"
+	data-slice-type={slice.slice_type}
+	data-slice-variation={slice.variation}
+	class="bg-black px-6 py-28 text-white sm:py-36"
+>
+	<div class="mx-auto max-w-[1080px]">
+		<p class="mb-3 text-center text-[17px] font-semibold text-[#2997ff]">Recognition</p>
+		<h2
+			class="mb-14 text-center text-[40px] font-semibold tracking-[-0.04em] text-[#f5f5f7] sm:text-[64px]"
+		>
+			<PrismicText field={slice.primary.heading} />
+		</h2>
+		{#if slice.primary.body}
+			<div class="mx-auto -mt-8 mb-12 max-w-[560px] text-center text-[16px] leading-relaxed text-[#86868b]">
+				<PrismicRichText field={slice.primary.body} />
 			</div>
-		{/each}
-	</dev>
-</Bounded>
+		{/if}
 
-<style>
-	.image-glow {
-		@apply absolute h-1/2 w-1/2 rounded-full opacity-30 mix-blend-screen blur-3xl transition-opacity duration-500 group-hover:opacity-40;
-	}
-</style>
+		<div class="grid gap-6 md:grid-cols-2">
+			{#each slice.primary.cert as item, i (i)}
+				<article
+					class="group flex items-center gap-7 rounded-[28px] border border-white/10 bg-[#161617] p-8 sm:p-10"
+				>
+					<div class="relative h-24 w-24 shrink-0">
+						<div
+							class="certificate-glow absolute -inset-2 rounded-full bg-orange-500/60 blur-2xl transition-opacity duration-500 group-hover:opacity-80"
+						></div>
+						<div
+							class="certificate-glow absolute -inset-2 rounded-full bg-violet-500/60 blur-2xl transition-opacity duration-500 group-hover:opacity-80"
+						></div>
+						<a
+							data-fancybox="gallery"
+							href={item.image.url}
+							data-caption={item.image.alt || 'Certificate'}
+							class="relative z-10 block h-full w-full"
+						>
+							<PrismicImage
+								field={item.image}
+								class="h-full w-full rounded-xl object-contain"
+								sizes="96px"
+							/>
+						</a>
+					</div>
+					<div class="min-w-0">
+						<h3 class="text-[21px] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[25px]">
+							<PrismicText field={item.subheading} />
+						</h3>
+						<div class="mt-2 text-[14px] leading-relaxed text-[#86868b] [&_p]:mb-2 [&_p:last-child]:mb-0">
+							<PrismicRichText field={item.description} />
+						</div>
+					</div>
+				</article>
+			{/each}
+		</div>
+	</div>
+</section>
