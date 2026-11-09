@@ -43,7 +43,7 @@
 						start: 'top top',
 						end: () => `+=${getDistance()}`,
 						pin: true,
-						scrub: 1,
+						scrub: true,
 						invalidateOnRefresh: true,
 						onUpdate: (self) => {
 							gsap.set(bar, { scaleX: self.progress });
