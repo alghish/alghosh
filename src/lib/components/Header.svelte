@@ -65,7 +65,7 @@
 
 <header class="p-4 md:p-6">
 	<nav
-		class="mx-auto flex max-w-6xl flex-col justify-between py-2 font-medium text-white md:flex-row md:items-center"
+		class="mx-auto flex h-16 max-w-5xl flex-col items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 font-medium text-white shadow-xl shadow-black/10 backdrop-blur-xl md:flex-row md:gap-4 md:rounded-full md:px-6"
 		aria-label="Main"
 	>
 		<div class="flex items-center justify-between">
@@ -128,48 +128,6 @@
 			</button>
 		</div>
 
-		{#if showSearch && Search}
-			<div class="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-gray-950/80 px-4 py-[min(12vh,6rem)] backdrop-blur-sm">
-				<button
-					class="absolute inset-0 h-full w-full cursor-default"
-					type="button"
-					on:click={closeSearch}
-					aria-label="Close search"
-				></button>
-				<section
-					class="relative z-10 w-full max-w-2xl rounded-3xl border border-white/10 bg-gray-900 p-5 shadow-2xl shadow-black/40 sm:p-7"
-					role="dialog"
-					aria-modal="true"
-					aria-labelledby="search-dialog-title"
-					tabindex="-1"
-				>
-					<div class="mb-5 flex items-start justify-between gap-4">
-						<div>
-							<h2 id="search-dialog-title" class="text-xl font-semibold text-white">Search</h2>
-							<p class="mt-1 text-sm text-gray-400">Find anything across the site.</p>
-						</div>
-						<button
-							class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-400 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
-							type="button"
-							on:click={closeSearch}
-							aria-label="Close search"
-						>
-							<svg
-								class="h-5 w-5"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.8"
-								aria-hidden="true"
-							>
-								<path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
-							</svg>
-						</button>
-					</div>
-					<svelte:component this={Search} autoFocus={showSearch} />
-				</section>
-			</div>
-		{/if}
 		<div
 			class={clsx(
 				'fixed inset-0 z-40 flex flex-col items-end bg-gray-950 pr-4 pt-6 transition-transform duration-300 ease-in-out md:hidden',
@@ -232,4 +190,46 @@
 			{/each}
 		</ul>
 	</nav>
+	{#if showSearch && Search}
+		<div class="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-gray-950/80 px-4 py-[min(12vh,6rem)] backdrop-blur-sm">
+			<button
+				class="absolute inset-0 h-full w-full cursor-default"
+				type="button"
+				on:click={closeSearch}
+				aria-label="Close search"
+			></button>
+			<section
+				class="relative z-10 w-full max-w-2xl rounded-3xl border border-white/10 bg-gray-900 p-5 shadow-2xl shadow-black/40 sm:p-7"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="search-dialog-title"
+				tabindex="-1"
+			>
+				<div class="mb-5 flex items-start justify-between gap-4">
+					<div>
+						<h2 id="search-dialog-title" class="text-xl font-semibold text-white">Search</h2>
+						<p class="mt-1 text-sm text-gray-400">Find anything across the site.</p>
+					</div>
+					<button
+						class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-gray-400 transition hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+						type="button"
+						on:click={closeSearch}
+						aria-label="Close search"
+					>
+						<svg
+							class="h-5 w-5"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.8"
+							aria-hidden="true"
+						>
+							<path d="m6 6 12 12M18 6 6 18" stroke-linecap="round" />
+						</svg>
+					</button>
+				</div>
+				<svelte:component this={Search} autoFocus={showSearch} />
+			</section>
+		</div>
+	{/if}
 </header>

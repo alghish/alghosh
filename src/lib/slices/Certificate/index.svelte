@@ -24,6 +24,19 @@
 			</div>
 		{/if}
 
+		<div class="mb-12 flex justify-center">
+			<a
+				href="https://www.credly.com/users/mohamad-alghish/badges"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="View all certification badges on Credly (opens in a new tab)"
+				class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2997ff] px-5 py-3 text-[15px] font-medium text-white transition-colors hover:bg-[#147ce5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+			>
+				View all badges on Credly
+				<span aria-hidden="true">↗</span>
+			</a>
+		</div>
+
 		<div class="grid gap-6 md:grid-cols-2">
 			{#each slice.primary.cert as item, i (i)}
 				<article
