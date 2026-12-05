@@ -109,7 +109,7 @@
 							</span>
 						{/if}
 						<span class="mb-3 text-[13px] font-medium uppercase tracking-[0.1em] text-white/55">
-							Case Study 0{i + 1}
+							 0{i + 1}
 						</span>
 						<h3 class="mb-5 text-[30px] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[40px]">
 							<PrismicText field={item.subheading} />
@@ -133,7 +133,7 @@
 						{#if item.image}
 							<PrismicImage
 								field={item.image}
-								class="relative h-44 w-44 object-contain opacity-90 drop-shadow-2xl lg:h-56 lg:w-56"
+								class="relative h-44 w-44 object-contain opacity-90 drop-shadow-2xl lg:h-[20rem] lg:w-[30rem]"
 								sizes="(max-width: 768px) 100vw, 50vw"
 							/>
 						{:else if item.icon}
