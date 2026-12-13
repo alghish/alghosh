@@ -609,8 +609,7 @@
 								</p>
 							</div>
 							<a
-								href="#invite"
-								class="group flex flex-col gap-5 rounded-[28px] border-2 border-dashed border-[#141413]/15 p-7 transition-colors hover:border-[#141413]/30 hover:bg-white sm:flex-row sm:items-center sm:justify-between sm:p-9 md:ml-6"
+							 class="group flex flex-col gap-5 rounded-[28px] border-2 border-dashed border-[#141413]/15 p-7 transition-colors hover:border-[#141413]/30 hover:bg-white sm:flex-row sm:items-center sm:justify-between sm:p-9 md:ml-6"
 							>
 								<div class="flex items-start gap-4">
 									<span
